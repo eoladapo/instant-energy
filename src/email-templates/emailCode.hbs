@@ -1,0 +1,179 @@
+<html lang='en'>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+
+    <link
+      href='https://fonts.googleapis.com/css?family=Poppins:regular,500,600,700,800'
+      rel='stylesheet'
+    />
+    <link
+      href='https://fonts.googleapis.com/css?family=Nunito:700'
+      rel='stylesheet'
+    />
+
+    <style>
+      @font-face { font-family: "Coolvetica-Book"; src:
+      url("https://anima-uploads.s3.amazonaws.com/projects/63ed01fdb68fc85350e20810/fonts/coolvetica_rg-1.otf")
+      format("opentype"); }
+    </style>
+    <title>Document</title>
+  </head>
+  <body style='font-family: Coolvetica-Book, sans-serif; padding: 0; margin: 0'>
+    <div
+      style='
+        width: 100%;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        overflow: hidden;
+        padding: 20px;
+      '
+    >
+      <table
+        style='
+          width: 100%;
+          max-width: 700px;
+          margin-left: auto;
+          margin-right: auto;
+        '
+        cellspacing='0px'
+      >
+        <thead>
+          <tr style='position: relative'>
+            <th>
+              <div>
+                <img
+                  style=' width: 100%'
+                  src='https://res.cloudinary.com/dsyajgjhk/image/upload/v1709740844/Frame_1000004113_stesnd.png'
+                />
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody style='position: relative; background-color: white'>
+          <tr>
+            <td colspan='3'>
+              <p
+                style='
+                  font-weight: 300;
+                  letter-spacing: 0.05em;
+                  text-align: center;
+                  color: #000;
+                  font-size: 39px;
+                '
+              >
+                Verify Your Email
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td
+              style='
+                font-weight: 400;
+                font-size: 18px;
+                letter-spacing: 0.03em;
+                color: #000;
+              '
+              colspan='3'
+            >
+              <p>Hello {{data.firstname}}</p>
+              <p>Please use the OTP below to verify your email address.</p>
+              <p
+                style='
+                  font-weight: 400;
+                  font-size: 39px;
+                  letter-spacing: -0.04em;
+                  color: #000;
+                '
+              >
+                {{data.code}}
+              </p>
+              <p>
+                Note: This OTP is valid for 15 minutes from the time it was sent
+                to you and can only be used once.
+              </p>
+              <p>
+                If you did not take this action, please contact us immediately
+                at
+                <a
+                  style='text-decoration: none; color: inherit'
+                  href='mailto:hello@instantenergy.com'
+                >hello@instantenergy.com</a>
+              </p>
+              <p>
+                Best Regards,
+                <br />
+                The Accure Team
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <p
+                style='
+                  font-weight: 800;
+                  font-size: 24px;
+                  color: #333;
+                '
+              ></p>
+            </td>
+          </tr>
+
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>
+              <p
+                style='
+                  font-weight: 300;
+                  font-size: 20px;
+                  text-align: center;
+                  color: rgba(0, 0, 0, 0.48);
+                '
+              >
+                © Instantenergy 2024. All rights reserved.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style='text-align: center' colspan='3'>
+              <a href='/' style='padding: 16px; text-decoration: none'>
+                <img
+                  src='https://res.cloudinary.com/dsyajgjhk/image/upload/v1709740565/Social_Icons_3_cig5rt.png'
+                  alt='twitter'
+                  width='49'
+                  height='49'
+                />
+              </a>
+              <a href='/' style='padding: 16px; text-decoration: none'>
+                <img
+                  src='https://res.cloudinary.com/dsyajgjhk/image/upload/v1709740565/Social_Icons_es40c8.png'
+                  alt='facebook'
+                  width='49'
+                  height='49'
+                />
+              </a>
+              <a href='/' style='padding: 16px; text-decoration: none'>
+                <img
+                  src='https://res.cloudinary.com/dsyajgjhk/image/upload/v1709740565/Social_Icons_2_y7tybz.png'
+                  alt='Instagram'
+                  width='49'
+                  height='49'
+                />
+              </a>
+              <a href='/' style='padding: 16px; text-decoration: none'>
+                <img
+                  src='https://res.cloudinary.com/dsyajgjhk/image/upload/v1709740565/Social_Icons_4_lgsf7o.png'
+                  alt='Instagram'
+                  width='49'
+                  height='49'
+                />
+              </a>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </body>
+</html>

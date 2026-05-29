@@ -1,0 +1,325 @@
+[
+  {
+    "name": "Air Conditioner 3HP (dual inverter)",
+    "shortname": "ac",
+    "wattage": 2200,
+    "peakPowerDemands": [2500, 2600, 2700],
+    "averagePeakPower": 2600
+  },
+  {
+    "name": "Air Conditioner 3HP (Single inverter)",
+    "shortname": "ac",
+    "wattage": 2450,
+    "peakPowerDemands": [2550, 2650, 2750],
+    "averagePeakPower": 2650
+  },
+  {
+    "name": "Air Conditioner 3HP (Non- inverter)",
+    "shortname": "ac",
+    "wattage": 2650,
+    "peakPowerDemands": [2700, 2800, 2900],
+    "averagePeakPower": 2800
+  },
+  {
+    "name": "Air Conditioner 2HP (dual inverter)",
+    "shortname": "ac",
+    "wattage": 1650,
+    "peakPowerDemands": [1900, 2000, 2100],
+    "averagePeakPower": 2000
+  },
+  {
+    "name": "Air Conditioner 2HP (Single inverter)",
+    "shortname": "ac",
+    "wattage": 2200,
+    "peakPowerDemands": [2250, 2350, 2450],
+    "averagePeakPower": 2350
+  },
+  {
+    "name": "Air Conditioner 2HP (Non- inverter)",
+    "shortname": "ac",
+    "wattage": 2400,
+    "peakPowerDemands": [2500, 2600, 2700],
+    "averagePeakPower": 2600
+  },
+  {
+    "name": "Air Conditioner 1.5HP (dual inverter)",
+    "shortname": "ac",
+    "wattage": 1125,
+    "peakPowerDemands": [1250, 1350, 1450],
+    "averagePeakPower": 1350
+  },
+  {
+    "name": "Air Conditioner 1.5HP (Single inverter)",
+    "shortname": "ac",
+    "wattage": 1170,
+    "peakPowerDemands": [1300, 1400, 1500],
+    "averagePeakPower": 1400
+  },
+  {
+    "name": "Air Conditioner 1.5HP (Non- inverter)",
+    "shortname": "ac",
+    "wattage": 1700,
+    "peakPowerDemands": [1800, 1900, 2000],
+    "averagePeakPower": 1900
+  },
+  {
+    "name": "Air Conditioner 1HP (dual inverter)",
+    "shortname": "ac",
+    "wattage": 640,
+    "peakPowerDemands": [700, 800, 900],
+    "averagePeakPower": 800
+  },
+  {
+    "name": "Air Conditioner 1HP (Single inverter)",
+    "shortname": "ac",
+    "wattage": 690,
+    "peakPowerDemands": [750, 850, 950],
+    "averagePeakPower": 850
+  },
+  {
+    "name": "Air Conditioner 1HP (Non- inverter)",
+    "shortname": "ac",
+    "wattage": 746,
+    "peakPowerDemands": [800, 900, 1000],
+    "averagePeakPower": 900
+  },
+  {
+    "name": "Standing Refrigerator (Big Size)",
+    "shortname": "fridge",
+    "wattage": 400,
+    "peakPowerDemands": [450, 500, 550],
+    "averagePeakPower": 500
+  },
+  {
+    "name": "Standing Refrigerator (Medium Size)",
+    "shortname": "fridge",
+    "wattage": 200,
+    "peakPowerDemands": [250, 300, 350],
+    "averagePeakPower": 300
+  },
+  {
+    "name": "Standing Refrigerator (Small Size)",
+    "shortname": "fridge",
+    "wattage": 120,
+    "peakPowerDemands": [150, 180, 210],
+    "averagePeakPower": 180
+  },
+  {
+    "name": "Deep freezer (Big Size)",
+    "shortname": "freezer",
+    "wattage": 300,
+    "peakPowerDemands": [350, 400, 450],
+    "averagePeakPower": 400
+  },
+  {
+    "name": "Deep freezer (Medium Size)",
+    "shortname": "freezer",
+    "wattage": 200,
+    "peakPowerDemands": [240, 280, 320],
+    "averagePeakPower": 280
+  },
+  {
+    "name": "Deep freezer (Small Size)",
+    "shortname": "freezer",
+    "wattage": 140,
+    "peakPowerDemands": [160, 190, 220],
+    "averagePeakPower": 190
+  },
+  {
+    "name": "Table top Refrigerator",
+    "shortname": "fridge",
+    "wattage": 70,
+    "peakPowerDemands": [90, 110, 130],
+    "averagePeakPower": 110
+  },
+  {
+    "name": "Microwave",
+    "shortname": "microwave",
+    "wattage": 1200,
+    "peakPowerDemands": [1300, 1400, 1500],
+    "averagePeakPower": 1400
+  },
+  {
+    "name": "Air Fryer",
+    "shortname": "airfryer",
+    "wattage": 1500,
+    "peakPowerDemands": [1600, 1700, 1800],
+    "averagePeakPower": 1700
+  },
+  {
+    "name": "Blender",
+    "shortname": "blender",
+    "wattage": 750,
+    "peakPowerDemands": [800, 850, 900],
+    "averagePeakPower": 850
+  },
+  {
+    "name": "Standing Fan (Mordern Type)",
+    "shortname": "fan",
+    "wattage": 60,
+    "peakPowerDemands": [70, 80, 90],
+    "averagePeakPower": 80
+  },
+  {
+    "name": "Standing Fan (Old school Type)",
+    "shortname": "fan",
+    "wattage": 250,
+    "peakPowerDemands": [270, 290, 310],
+    "averagePeakPower": 290
+  },
+  {
+    "name": "Bread Toaster",
+    "shortname": "toaster",
+    "wattage": 850,
+    "peakPowerDemands": [900, 950, 1000],
+    "averagePeakPower": 950
+  },
+  {
+    "name": "Cake Mixer",
+    "shortname": "mixer",
+    "wattage": 250,
+    "peakPowerDemands": [280, 310, 340],
+    "averagePeakPower": 310
+  },
+  {
+    "name": "Ceiling Fan",
+    "shortname": "fan",
+    "wattage": 65,
+    "peakPowerDemands": [70, 75, 80],
+    "averagePeakPower": 75
+  },
+  {
+    "name": "TV 92”",
+    "shortname": "tv",
+    "wattage": 400,
+    "peakPowerDemands": [420, 440, 460],
+    "averagePeakPower": 440
+  },
+  {
+    "name": "TV 75”",
+    "shortname": "tv",
+    "wattage": 370,
+    "peakPowerDemands": [390, 410, 430],
+    "averagePeakPower": 410
+  },
+  {
+    "name": "TV 65”",
+    "shortname": "tv",
+    "wattage": 300,
+    "peakPowerDemands": [320, 340, 360],
+    "averagePeakPower": 340
+  },
+  {
+    "name": "TV 55”",
+    "shortname": "tv",
+    "wattage": 265,
+    "peakPowerDemands": [280, 295, 310],
+    "averagePeakPower": 295
+  },
+  {
+    "name": "TV 50”",
+    "shortname": "tv",
+    "wattage": 205,
+    "peakPowerDemands": [220, 235, 250],
+    "averagePeakPower": 235
+  },
+  {
+    "name": "TV 42”",
+    "shortname": "tv",
+    "wattage": 170,
+    "peakPowerDemands": [180, 190, 200],
+    "averagePeakPower": 190
+  },
+  {
+    "name": "TV 40’",
+    "shortname": "tv",
+    "wattage": 160,
+    "peakPowerDemands": [170, 180, 190],
+    "averagePeakPower": 180
+  },
+  {
+    "name": "TV32”",
+    "shortname": "tv",
+    "wattage": 90,
+    "peakPowerDemands": [100, 110, 120],
+    "averagePeakPower": 110
+  },
+  {
+    "name": "TV 26”",
+    "shortname": "tv",
+    "wattage": 75,
+    "peakPowerDemands": [80, 85, 90],
+    "averagePeakPower": 85
+  },
+  {
+    "name": "TV 24”",
+    "shortname": "tv",
+    "wattage": 60,
+    "peakPowerDemands": [65, 70, 75],
+    "averagePeakPower": 70
+  },
+  {
+    "name": "TV 21”",
+    "shortname": "tv",
+    "wattage": 50,
+    "peakPowerDemands": [55, 60, 65],
+    "averagePeakPower": 60
+  },
+  {
+    "name": "TV 19”",
+    "shortname": "tv",
+    "wattage": 40,
+    "peakPowerDemands": [45, 50, 55],
+    "averagePeakPower": 50
+  },
+  {
+    "name": "Decoder",
+    "shortname": "decoder",
+    "wattage": 15,
+    "peakPowerDemands": [20, 25, 30],
+    "averagePeakPower": 25
+  },
+  {
+    "name": "Home Theater",
+    "shortname": "hometheater",
+    "wattage": 200,
+    "peakPowerDemands": [210, 220, 230],
+    "averagePeakPower": 220
+  },
+  {
+    "name": "Washing Machine (Small Size)",
+    "shortname": "washer",
+    "wattage": 2000,
+    "peakPowerDemands": [2100, 2200, 2300],
+    "averagePeakPower": 2200
+  },
+  {
+    "name": "Washing Machine (Big Size)",
+    "shortname": "washer",
+    "wattage": 1000,
+    "peakPowerDemands": [1100, 1200, 1300],
+    "averagePeakPower": 1200
+  },
+  {
+    "name": "Electric Kettle",
+    "shortname": "kettle",
+    "wattage": 2000,
+    "peakPowerDemands": [2100, 2200, 2300],
+    "averagePeakPower": 2200
+  },
+
+  {
+    "name": "Central Water Heater",
+    "shortname": "heater",
+    "wattage": 2000,
+    "peakPowerDemands": [2100, 2200, 2300],
+    "averagePeakPower": 2200
+  },
+  {
+    "name": "Light Bulbs",
+    "shortname": "bulb",
+    "wattage": 50,
+    "peakPowerDemands": [60, 70, 80],
+    "averagePeakPower": 2200
+  }
+]

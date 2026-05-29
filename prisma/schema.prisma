@@ -1,0 +1,620 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id                Int               @id @default(autoincrement())
+  uuid              String            @unique @default(uuid())
+  firstname         String?
+  lastname          String?
+  fullname          String?
+  email             String?           @unique
+  phone             String?            @unique
+  password          String?
+  security_pin      String?
+  profileImage      String?           @default("https://res.cloudinary.com/dsyajgjhk/image/upload/v1702388298/UserImage/Avatar-17_xvnumi.png")
+  lastLogin         DateTime?
+  lastLoginIp       String?
+  appVersion        String?
+  platform          String?
+  walletBalance     Int           @default(0)
+  transactionPin    String?
+  tokens            UserAccessToken[]
+  energy_profiles   EnergyProfile[]
+  payments          Payment[]
+  assetRequest      AssetRequest[]
+  assetLoans        AssetLoan[]
+  cards             Card[]
+  meters            EMeter[]
+  notifications     Notification[]
+  regStep           userRegStep       @default(basic_info)
+  isEmailVerified   Boolean           @default(false)
+  isPhoneVerified   Boolean           @default(false)
+  isPinSet          Boolean           @default(false)
+  isTagSet          Boolean           @default(false)
+  status            Boolean           @default(true)
+  isDeleted         Boolean           @default(false)
+  isCompleted       Boolean           @default(false)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt()
+}
+
+model Admin {
+  id                Int               @id @default(autoincrement())
+  uuid              String            @unique @default(uuid())
+  firstname         String
+  lastname          String
+  fullname          String?
+  email             String            @unique
+  phone             String?           @unique
+  password          String
+  profileImage      String?
+  createdBy         String?
+  lastLogin         DateTime?
+  lastLoginIp       String?
+  status            Boolean           @default(false)
+  tokens            AdminAccessToken[]
+  role              AdminRole?        @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  notifications     Notification[]
+  roleId            Int?       
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt()
+}
+
+model Merchant{
+
+  id              Int              @id @default(autoincrement())
+  uuid              String            @unique @default(uuid())
+  directorFirstName String? 
+  directorLastName  String?
+  directorFullName  String?
+  directorPhoneNumber String?
+  directorIdFile      String?
+  businessEmail     String            @unique
+  businessName            String?
+  businessDescription     String?
+  businessRegNo    String?
+  currency        String?
+  businessBankName       String?
+  businessAccountNumber String?
+  businessAccountName String?
+  address         String?
+  password         String?
+  latitude        Float?
+  longitude       Float?
+  zip_code         String? 
+  city            String?
+  state           String?
+  country          String?
+  isEmailVerified   Boolean           @default(false)
+  kycStatus        kycStatus        @default(notverified)
+  subscriptionStatus   subscriptionStatus @default(inactive)           
+  incorporation_number     String?
+  date_of_incorporation     String?
+  utilityBillFile     String?
+  memartFile          String?
+  cacDocumentFile     String?
+  merchantLogo      String?
+  tokens            MerchantAccessToken[]
+  products          SolarInverter[]  
+  payments          Payment[]   
+  notifications     Notification[]     
+  status          Boolean?           @default(true)
+  regStep         merchantRegStep    @default(basic_info)
+  kycStep         kycStep         @default(tandc)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+}
+
+
+
+model UserAccessToken {
+  id          Int      @id @default(autoincrement())
+  accessToken String   @unique
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      Int
+  createdAt   DateTime @default(now())
+  revoked     Boolean  @default(false)
+}
+
+model AdminAccessToken {
+  id          Int      @id @default(autoincrement())
+  accessToken String   @unique
+  admin       Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  adminId     Int
+  createdAt   DateTime @default(now())
+  revoked     Boolean  @default(false)
+}
+
+model MerchantAccessToken {
+  id          Int      @id @default(autoincrement())
+  accessToken String   @unique
+  merchant        Merchant     @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  merchantId      Int
+  createdAt   DateTime @default(now())
+  revoked     Boolean  @default(false)
+}
+
+model Code {
+  id            Int       @id @default(autoincrement())
+  userId        Int?
+  adminId       Int?
+  merchantId    Int?
+  code          Int
+  type          codeType
+  email_sent_at DateTime?
+  sms_sent_at   DateTime?
+  is_used       Boolean   @default(false)
+  used_at       DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt()
+}
+
+
+model EnergyProfile {
+  id                Int       @id @default(autoincrement())
+  uuid              String            @unique @default(uuid())
+  profile_name      String
+  address           String
+  total_appliance   Int      @default(0)
+  total_added_watts Float   @default(0)
+  average_daily_hours Float     @default(0)
+  recommended_system_power  Float @default(0)
+  appliances        Appliance[]
+  assetRequests        AssetRequest[]
+  user              User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id           Int
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt()
+ }
+
+ model Appliance {
+  id                Int       @id @default(autoincrement())
+  uuid              String            @unique @default(uuid())
+  name              String            
+  shortname         String
+  quantity          Int
+  usage_hours       Int
+  power_rating      Float
+  averagePeakPower  Int
+  energy_profile        EnergyProfile     @relation(fields: [energy_profile_id], references: [id], onDelete: Cascade)
+  energy_profile_id      Int
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt()
+ }
+
+
+
+model SolarInverter {
+  id                   Int        @id @default(autoincrement())
+  uuid              String?            @unique @default(uuid())
+  title             String?
+  brand                String?
+  description          String?
+  model                String
+  powerRating          Float      // Power rating of the inverter in kilowatts (kW)
+  inverterCapacityWh   Float
+  durability           Float
+  voltage              Float      // Input voltage
+  efficiency           Float?      // Efficiency of the inverter
+  outputVoltage        Float      // Output voltage
+  maxCurrent           Float      // Maximum current
+  batteryVoltage       Float      // Battery voltage
+  maxSolarPanelPower   Float      // Maximum solar panel power input
+  width                Int?      // Weight of the inverter in kilograms (kg)
+  length               Int?      // Weight of the inverter in kilograms (kg)
+  depth                Int?      // Weight of the inverter in kilograms (kg)
+  weight               Float      // Weight of the inverter in kilograms (kg)
+  dimensions           String     // Dimensions of the inverter
+  displayType          String     // Type of display (e.g., LCD, LED)
+  communication        String     // Communication protocols supported (e.g., RS485, Wi-Fi)
+  warrantyPeriod       Int        // Warranty period in years
+  productFile          String
+  status               ProductStatus  @default(pending)
+  images    Json?
+
+  //Pricing
+  unitPrice            Float
+  installationFee      Float
+  maintenanceFee       Float
+  deliveryFee          Float
+
+  // Specific requirements
+  mppt                 Boolean    // Whether the inverter uses MPPT (Maximum Power Point Tracking)
+  modbusTelemetry      Boolean    // Whether the inverter supports MODBUS RTU SLAVE telemetry registers
+  loadShedding         Boolean    // Whether the inverter can perform load shedding
+  modbusAccessibility  Boolean    // Whether all solar, battery, and load measurements are accessible via MODBUS
+  smartMonitoring     Boolean    // Whether smart monitoring is supported
+  batteryBackup        Boolean    // Whether the inverter has battery backup functionality
+  
+  assetRequests     AssetRequest[]
+  merchant        Merchant     @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  merchantId      Int
+  // Timestamps
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+}
+
+
+
+model AssetRequest {
+
+    id                   Int        @id @default(autoincrement())
+    uuid              String?            @unique @default(uuid())
+    product_id           Int
+    energy_profile_id    Int
+    payment_plan         PaymentPlan
+    total_amount         Float
+    amount_paid          Float?
+    payment_status       RequestPaymentStatus @default(pending)
+    user_id              Int
+    installation_address String?
+    repayment_tenure     Int?
+    preferred_upfront    Int?
+    payment_account_number String?
+    payment_bank          String?
+    payment_account_name String?
+
+    //Douments
+
+    assetRequestInvoiceFile   String?
+
+     // Payment Plan Steps
+    request_status          RequestStatus     @default(SENT)  // Represents the status of request (e.g., sent)
+    additional_info_status AdditionalInfoStatus? // Represents the status of additional info (e.g., sent)
+    credit_check_status     CreditCheckStatus? // Represents the status of credit check (e.g., pending, declined, approved)
+    deposit_status          DepositStatus?  // Represents the status of deposit (e.g., pending, partial, done, failed)
+    installation_status     InstallationStatus? // Represents the status of installation (e.g., pending, done)
+
+     // Relationships
+    payments             Payment[]
+    asset_loan           AssetLoan?   
+    energyProfile       EnergyProfile?  @relation(fields: [energy_profile_id], references: [id])
+    user                 User?     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    product       SolarInverter?  @relation(fields: [product_id], references: [id])
+    device       SolarDevice?
+          
+
+
+    // Timestamps
+    createdAt            DateTime   @default(now())
+    updatedAt            DateTime   @updatedAt
+}
+
+
+// Payment model
+model Payment {
+  id                   Int        @id @default(autoincrement())
+  uuid              String?            @unique @default(uuid())
+  payment_ref          String     // Unique reference for the payment
+  date_paid            DateTime   // Date and time when the payment was made
+  amount_paid          Float      // Amount paid in the payment
+  payment_status       PaymentStatus  // Status of the payment
+  balance_amount       Float?     // Remaining balance after the payment
+  station_id           Int?       // Reference to the station (if applicable)
+  meter_number          String?       // Reference to the meter (if applicable)
+  payment_category     PaymentCategory     // Category of the payment (e.g., ev, bill, asset, merchant)
+  payment_type         PaymentType
+  biller               String?     // Biller information
+  commission           Float?     // Commission associated with the payment
+  energy_unit          Float?     // Energy units associated with the payment
+  energy_token         String?     // Energy token information
+
+  is_scheduled        Boolean @default(false)
+  schedule_freq       ScheduleType @default(monthly)
+  schedule_start      DateTime?
+  schedule_end        DateTime?
+
+  asset_request        AssetRequest?     @relation(fields: [asset_request_id], references: [id], onDelete: Cascade)
+  asset_request_id      Int?
+
+  user        User?     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id      Int?
+
+  merchant        Merchant?     @relation(fields: [merchant_id], references: [id], onDelete: Cascade)
+  merchant_id      Int?
+
+  // Timestamps
+  createdAt            DateTime   @default(now())
+  updatedAt            DateTime   @updatedAt
+}
+
+
+model AssetLoan {
+  id                   Int         @id @default(autoincrement())
+  uuid              String?            @unique @default(uuid())
+  asset_request_id     Int         @unique
+  repayment_start_date DateTime    // Start date of the repayment period
+  repayment_end_date   DateTime    // End date of the repayment period
+  duration             Int
+  monthly_amount       Float
+  next_amount_due      Float
+  next_due_date        DateTime
+  interest_rate        Float       // Interest rate for the loan
+  total_amount         Float       // Total loan amount
+  amount_paid          Float
+  remaining_balance    Float       // Remaining balance to be paid
+  status               String
+  user_id              Int         // Reference to the user taking the loan
+
+  user        User?     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  // Relationships
+  asset_request        AssetRequest   @relation(fields: [asset_request_id], references: [id])
+  repayments           Repayment[]    // Repayments associated with the loan
+
+  // Timestamps
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+  
+}
+
+
+model Repayment {
+  id                   Int         @id @default(autoincrement())
+  uuid              String?            @unique @default(uuid())
+  asset_loan_id        Int         // Reference to the associated asset loan
+  payment_ref          String      // Unique reference for the repayment
+  date_paid            DateTime    // Date and time when the repayment was made
+  amount_paid          Float       // Amount paid in the repayment
+  user_id              Int         // Reference to the user making the repayment
+
+  // Relationships
+  asset_loan           AssetLoan   @relation(fields: [asset_loan_id], references: [id])
+
+  // Timestamps
+  createdAt            DateTime    @default(now())
+  updatedAt            DateTime    @updatedAt
+
+}
+
+
+model EMeter{
+  
+    id                Int      @id @default(autoincrement())
+    uuid              String?            @unique @default(uuid())
+    meter_number      String
+    distributor       String
+    type              String
+    name              String
+    service_code      String
+    biller_id         String
+    nickname          String
+    address           String
+    user        User?     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+    user_id      Int?
+    created_at        DateTime @default(now())
+    updated_at        DateTime @updatedAt
+
+}
+
+
+model Card {
+  id                Int      @id @default(autoincrement())
+  uuid              String?            @unique @default(uuid())
+  user_id           Int
+  last_four         String?
+  authorization_code String?
+  type              String?
+  expiry            String?
+  bank              String?
+  reference         String
+  is_default        Boolean  @default(false)
+  status            Status   @default(SUCCESSFUL)
+  provider          Provider @default(PAYSTACK)
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  user        User?     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@map("cards")
+}
+
+model AdminRole {
+  id                          Int      @id @default(autoincrement())
+  roleTitle                       String
+  CustomerManagement          Boolean?  @default(false)
+  StaffManagement             Boolean? @default(false)
+  AssetRequestManagement      Boolean? @default(false)
+  PaymentManagement           Boolean? @default(false)
+  AssetManagement             Boolean? @default(false)
+  MerchantManagement          Boolean? @default(false)
+  ProductManagement           Boolean? @default(false)
+  ExplorePageManagement       Boolean? @default(false)
+  Admin                       Admin[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt()
+}
+
+model SolarDevice{
+
+  id                Int      @id @default(autoincrement())
+  uuid              String            @unique @default(uuid())
+  asset_request_id     Int?         @unique
+  asset_request        AssetRequest?   @relation(fields: [asset_request_id], references: [id])
+  device_id        String
+   createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt()
+
+}
+
+model Notification {
+  id        Int       @id @default(autoincrement())
+  user      User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    Int?
+  admin     Admin?    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  adminId   Int?
+  merchant    Merchant?    @relation(fields: [merchantId], references: [id], onDelete: Cascade)
+  merchantId   Int?
+  title     String
+  content   String
+  is_read   Boolean   @default(false)
+  read_at   DateTime?
+  sent_by   String    @default("system")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt()
+}
+
+model ActivityLog {
+  id        Int       @id @default(autoincrement())
+  type      String
+  content   String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt()
+}
+
+model ExploreContent{
+  id        Int       @id @default(autoincrement())
+  type      String
+  title     String
+  description String
+  createdBy    String
+  link    String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt()
+}
+
+
+enum Status {
+  PENDING
+  SUCCESSFUL
+  FAILED
+}
+
+enum Provider {
+  PAYSTACK
+  QUIDPAY
+  FLUTTERWAVE
+}
+
+
+
+
+
+enum kycStep {
+  tandc
+  business_info
+  bank_info
+  upload_docs
+  card_info
+  completed
+}
+
+
+enum codeType {
+  email
+  phone
+  password
+  device
+  pin
+}
+
+enum merchantRegStep {
+  basic_info
+  verify_email
+  business_info
+  completed
+}
+
+enum userRegStep {
+  basic_info
+  verify_email
+  security_pin
+  completed
+}
+
+enum kycStatus {
+  verified
+  notverified
+  pending
+}
+
+enum subscriptionStatus {
+  active
+  inactive
+}
+
+enum ProductStatus {
+  pending
+  approved
+  declined
+  active
+  inactive
+}
+
+
+enum PaymentPlan {
+  outright_buy
+  lease_to_own
+}
+
+enum PaymentStatus {
+  pending
+  failed
+  successful
+}
+
+
+
+enum RequestPaymentStatus {
+  pending
+  partial
+  completed
+}
+
+
+enum ScheduleType {
+  daily
+  weekly
+  monthly
+}
+
+
+
+
+enum RequestStatus {
+    SENT
+}
+
+enum AdditionalInfoStatus {
+    SENT
+}
+
+enum CreditCheckStatus {
+    PENDING
+    DECLINED
+    APPROVED
+}
+
+enum DepositStatus {
+    PENDING
+    PARTIAL
+    DONE
+    FAILED
+}
+
+enum InstallationStatus {
+    PENDING
+    DONE
+}
+
+enum PaymentCategory {
+  asset
+  bill
+  merchant
+  ev
+  deposit
+}
+
+enum PaymentType {
+  credit
+  debit
+}

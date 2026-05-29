@@ -1,0 +1,77 @@
+{
+  "inverter": {
+    "id": "123456",
+    "brand": "SolarTech",
+    "model": "SmartInverter",
+    "serialNumber": "INV-987654",
+    "firmwareVersion": "v2.0",
+    "installationDate": "2024-03-01T10:00:00Z"
+  },
+  "power": {
+    "currentPowerOutput": 5.8,
+    "load": {
+      "power": 2.3,
+      "percentage": 40
+    },
+    "battery": {
+      "stateOfCharge": 70,
+      "voltage": 48,
+      "current": 10,
+      "temperature": 30,
+      "chargingStatus": "Charging",
+      "timeToFullCharge": "3 hours",
+      "timeToUseUp": "10 hours",
+      "batteryDischarge": "5 hours"
+    },
+    "environmentalTemperature": 28
+  },
+  "energy": {
+    "totalProduced": 1200,
+    "dailyProduction": 50,
+    "consumed": 800,
+    "currentGenerated": 5,
+    "carbonFootprint": 0.5
+  },
+  "performance": {
+    "peakPowerGenerated": 7.2,
+    "maintenanceDue": "2024-06-01T10:00:00Z",
+    "otherAlerts": ["Low Battery", "Communication Error"]
+  },
+  "charts": {
+    "solarGeneration": [
+      { "time": "2024-03-01T00:00:00Z", "generation": 3.2 },
+      { "time": "2024-03-01T01:00:00Z", "generation": 4.8 }
+    ]
+  },
+  "battery": {
+    "stateOfCharge": 70,
+    "voltage": 48,
+    "current": 10,
+    "temperature": 30,
+    "chargingStatus": "Charging",
+    "timeToFullCharge": "3 hours",
+    "timeToUseUp": "10 hours",
+    "batteryDischarge": "5 hours"
+  },
+  "grid": {
+    "voltage": 230,
+    "frequency": 50,
+    "connectionStatus": "Connected"
+  },
+  "mppt": {
+    "mpptEfficiency": 98.5,
+    "trackingStatus": "Tracking"
+  },
+  "errors": {
+    "currentErrorCodes": ["E001", "E002"],
+    "faultHistory": ["F001", "F002"],
+    "systemAlarms": ["A001"]
+  },
+  "userFriendlyData": {
+    "displayMessage": "Your solar inverter is working efficiently and producing clean energy!",
+    "energySavings": "You've saved 50% on your energy bill this month!"
+  },
+  "systemControl": {
+    "remoteShutdown": false
+  }
+}

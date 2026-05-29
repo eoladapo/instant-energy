@@ -1,0 +1,144 @@
+[
+  {
+    "name": "Ikeja Electric Plc",
+    "uuid": "8F195A43-78B2-491B-A498-0AAB1088BC3F",
+    "displayName": "Ikeja Electric",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "PR"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "PP"
+      }
+    ]
+  },
+  {
+    "name": "Eko Electricity",
+    "uuid": "8E7485D9-1A67-4205-A49D-691E5B78C20D",
+    "displayName": "Eko Electricity (EKEDC)",
+    "types": [
+      {
+        "type": "Order Payment",
+        "serviceCode": "ORDER_PAYMENT"
+      },
+      {
+        "type": "Post Paid",
+        "serviceCode": "POP"
+      },
+      {
+        "type": "Pre Paid",
+        "serviceCode": "PRP"
+      }
+    ]
+  },
+
+  {
+    "name": "JOS Electricity",
+    "uuid": "BAB2A62B-F27A-42F3-98C0-8AA1A0ED417B",
+    "displayName": "Jos Electricity Distribution (JED)",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "PRP"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "POP"
+      }
+    ]
+  },
+
+  {
+    "name": "Kano Electricity Distribution Company",
+    "uuid": "51AE44EA-AF4D-401D-ACB5-8CEE818720AA",
+    "displayName": "KEDCO",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "KAEDCO_PREPAID"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "KAEDCO_POSTPAID"
+      }
+    ]
+  },
+
+  {
+    "name": "Kaduna Electric",
+    "uuid": "8A821E58-59F0-46B2-97A6-966F3369F3D4",
+    "displayName": "Kaduna Electric",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "PRP"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "POP"
+      }
+    ]
+  },
+
+  {
+    "name": "Port Harcourt Electricity Distribution (PhED)",
+    "uuid": "A5B4DACC-0391-4887-A76E-2B0584A8C985",
+    "displayName": "PHED",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "PRP"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "PTP"
+      }
+    ]
+  },
+
+  {
+    "name": "Ibadan Electricity Distribution Company",
+    "uuid": "79261A7B-25AA-46A1-8415-B77665BEA67D",
+    "displayName": "Ibadan Disco",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "PRP"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "POP"
+      }
+    ]
+  },
+
+  {
+    "name": "Abuja Electricity Distribution Company",
+    "uuid": "13B5041B-7143-46B1-9A88-F355AD7EA1EC",
+    "displayName": "AEDC",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "MY003"
+      }
+    ]
+  },
+
+  {
+    "name": "Benin Electricity Distribution Company",
+    "uuid": "93CB6363-B065-483C-B235-EA255436B5E0",
+    "displayName": "Benin Electricity (BEDC)",
+    "types": [
+      {
+        "type": "prepaid",
+        "serviceCode": "PB"
+      },
+      {
+        "type": "postpaid",
+        "serviceCode": "PT"
+      }
+    ]
+  }
+]
